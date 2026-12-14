@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs the telos-skills into a project so Claude Code, Codex, and Antigravity find them.
+# Installs the rust-skills into a project so Claude Code, Codex, and Antigravity find them.
 # Usage: ./install.sh <project-dir>
 set -euo pipefail
 

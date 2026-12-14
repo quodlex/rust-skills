@@ -1,6 +1,6 @@
 ## Rust rules
 
-This project uses the telos-skills for Rust. Each skill is a folder in `.agents/skills/` with a `SKILL.md` file. If your agent does not load skills by itself, read the named file before you start the task.
+This project uses the rust-skills for Rust. Each skill is a folder in `.agents/skills/` with a `SKILL.md` file. If your agent does not load skills by itself, read the named file before you start the task.
 
 - If the task touches ownership, borrowing, lifetimes, `Rc`, `RefCell`, or statics, read `.agents/skills/rust-ownership/SKILL.md`.
 - If the task touches `Result`, panics, error types, `thiserror`, or `anyhow`, read `.agents/skills/rust-errors/SKILL.md`.

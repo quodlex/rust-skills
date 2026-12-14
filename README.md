@@ -1,6 +1,6 @@
-# telos-skills
+# rust-skills
 
-This project holds Claude Code skills for writing Rust. The skills guide the builder agents of `telos-core` and any other Rust project.
+This project holds agent skills for writing Rust. They work with Claude Code, Codex, Antigravity, and any agent that reads `AGENTS.md`. The skills guide the builder agents of `telos-core` and any other Rust project.
 
 Each rule in a skill comes from a source that the Rust project, a standards body, or a large engineering team publishes. The file [references.md](references.md) lists each source and explains each decision.
 
@@ -20,35 +20,31 @@ Each rule in a skill comes from a source that the Rust project, a standards body
 
 ### With `npx skills`
 
-The `skills` command line tool (Node.js 22.20 or later) installs from this folder. It finds the skills in `skills/` and needs no extra file.
+The `skills` command line tool needs Node.js 22.20 or later. It finds the skills in `skills/` and detects the agents on your machine.
 
 ```sh
-npx skills add /path/to/telos-skills --list    # show the skills
-npx skills add /path/to/telos-skills           # install into the current project
-npx skills add /path/to/telos-skills -g        # install for the user
-npx skills add /path/to/telos-skills --skill rust-unsafe --agent claude-code codex
+npx skills add quodlex/rust-skills --list     # show the skills
+npx skills add quodlex/rust-skills            # install into the current project
+npx skills add quodlex/rust-skills -g         # install for the user
+npx skills add quodlex/rust-skills --skill rust-unsafe --agent claude-code codex
 ```
 
-The tool detects the installed agents and puts the skills where each agent reads them. This project is not yet on a Git host. After you publish it, use `owner/repo` as the source. If it sits inside a larger repository, use a `tree/<ref>/telos-skills` URL.
+The tool puts the skills where each agent reads them. In a project, Claude Code reads `.claude/skills/`, and Codex and Antigravity read `.agents/skills/`.
 
 ### With the installer script
 
-Run the installer with the path of your project:
+Clone this repository, then run the installer with the path of your project:
 
 ```sh
-./install.sh /path/to/project
+git clone git@github.com:quodlex/rust-skills.git
+./rust-skills/install.sh /path/to/project
 ```
 
-The installer copies each skill to `.agents/skills/` and to `.claude/skills/` in that project. Then add the text of `AGENTS.snippet.md` to the `AGENTS.md` of the project, and restart the agent.
+The installer copies each skill to `.agents/skills/` and to `.claude/skills/` in that project. Restart the agent after the install.
 
-| Agent | Where it finds the skills |
-|---|---|
-| Claude Code | `.claude/skills/` |
-| Codex | `.agents/skills/` |
-| Antigravity | `.agents/skills/` |
-| Any other agent | The if/then rules in `AGENTS.md` point to the `SKILL.md` files |
+### Agents without skill support
 
-For a user-wide install, copy the folders in `skills/` to the user skill folder of the agent. These folders are `~/.claude/skills/` for Claude Code and `~/.codex/skills/` for Codex. For Antigravity, read the current paths in its documentation.
+Add the text of [AGENTS.snippet.md](AGENTS.snippet.md) to the `AGENTS.md` of your project. Its if/then rules tell the agent which `SKILL.md` file to read for each kind of task. The rules expect the skills in `.agents/skills/`, so run one of the installs above first.
 
 ## Format
 
@@ -56,6 +52,6 @@ Each skill follows the open Agent Skills format. It is a folder that holds a `SK
 
 ## Design rules
 
-- Each skill has a short description of its use. The skills have no hooks and no router. Claude loads a skill that matches the task.
-- A skill states a rule and the reason for it. It does not repeat what Claude already knows about Rust.
+- Each skill has a short description of its use. The skills have no hooks and no router. The agent loads a skill that matches the task.
+- A skill states a rule and the reason for it. It does not repeat what the agent already knows about Rust.
 - A rule enters a skill after a published source confirms it.
